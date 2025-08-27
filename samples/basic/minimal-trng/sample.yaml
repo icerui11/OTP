@@ -1,0 +1,18 @@
+sample:
+  description: Minimal TRNG sample that prints random bytes using the SoC TRNG
+  name: minimal-trng
+common:
+  min_ram: 4
+  min_flash: 32
+  tags: random entropy basic
+  integration_platforms:
+    - cc26x2r1_launchxl
+  harness: console
+  harness_config:
+    type: one_line
+    regex:
+      - "TRNG \(16 bytes\): (.*)"
+tests:
+  sample.basic.minimal_trng:
+    tags: random entropy
+
