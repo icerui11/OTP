@@ -29,8 +29,10 @@ docker run --rm \
   -v "$PWD":/workdir \
   -w /workdir \
   ghcr.io/zephyrproject-rtos/zephyr-build:latest \
-  sh -c "cd /workdir/zephyr &&  west build --pristine auto -b native_sim/native/64 -d build-otp-verifier /workdir/zephyr/samples/basic/otp/verifier -- -DAPP_OTP_BASE32_SECRET=\"$SECRET_BASE32\" | cat"
+  sh -c "cd /workdir/zephyr &&  west build --p -b native_sim/native/64 -d build-otp-verifier /workdir/zephyr/samples/basic/otp/verifier -- -DAPP_OTP_BASE32_SECRET=\"$SECRET_BASE32\" | cat"
 ```
+
+
 <!-- bash -lc "set -e; west build --pristine auto -b native_sim/native/64 -d build-otp-verifier zephyr/samples/basic/otp/verifier -- -Dcpp.extra_defs=OTP_BASE32_SECRET=\"$SECRET_BASE32\"; west build -d  -->
   
 
@@ -39,9 +41,9 @@ docker run --rm \
 
 ```bash
 docker run --rm \
-  -v "$PWD":/work \
+  -v "$PWD":/workdir \
   ghcr.io/zephyrproject-rtos/zephyr-build:latest \
-  /work/build-otp-verifier/zephyr/zephyr.exe
+  /workdir/zephyr/build-otp-verifier/zephyr/zephyr.exe
 ```
 
 When using the same Base32 secret as the generator, the verifier prints lines like:
