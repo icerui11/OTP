@@ -8,8 +8,7 @@
 #include <stdio.h>
 #include <ctype.h>
 
-#include <tinycrypt/hmac.h>
-#include <tinycrypt/sha1.h>
+#include <mbedtls/md.h>
 
 #define TOTP_TIME_STEP_SECONDS 30
 #define DEFAULT_DIGITS 6
@@ -67,17 +66,12 @@ static int compute_hmac_sha1(const uint8_t *key, size_t key_len,
 			       const uint8_t *msg, size_t msg_len,
 			       uint8_t *out20)
 {
-	struct tc_hmac_state_struct h;
-	int rc;
-
-	rc = tc_hmac_set_key(&h, key, key_len);
-	if (rc != TC_CRYPTO_SUCCESS) {
-		return -1;
-	}
-	tc_hmac_init(&h);
-	tc_hmac_update(&h, msg, msg_len);
-	tc_hmac_final(out20, TC_SHA1_DIGEST_SIZE, &h);
-	return 0;
+    const mbedtls_md_info_t *info = mbedtls_md_info_from_type(MBEDTLS_MD_SHA1);
+    if (info == NULL) {
+        return -1;
+    }
+    int rc = mbedtls_md_hmac(info, key, key_len, msg, msg_len, out20);
+    return rc == 0 ? 0 : -1;
 }
 
 static uint32_t dynamic_truncate(const uint8_t hmac[20])
