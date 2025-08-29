@@ -21,11 +21,14 @@ docker pull ghcr.io/zephyrproject-rtos/zephyr-build:latest
 2) Build and run (west, native_sim 64‑bit)
 
 ```bash
+SECRET_BASE32=JBSWY3DPEHPK3PXP
+
 docker run --rm \
+  -e SECRET_BASE32="$SECRET_BASE32" \
   -v "$PWD":/workdir \
   -w /workdir \
   ghcr.io/zephyrproject-rtos/zephyr-build:latest \
-  sh -c "cd /workdir/zephyr && west build -p -b native_sim/native/64 -d build-otp-verifier /workdir/zephyr/samples/basic/otp/generator | cat"
+  sh -c "cd /workdir/zephyr && west build -p -b native_sim/native/64 -d build-otp-generator /workdir/zephyr/samples/basic/otp/generator -- -DAPP_OTP_BASE32_SECRET=\"$SECRET_BASE32\" | cat"
 ```
 
 3) Run the binary manually (alternative to `-t run`)
@@ -34,7 +37,7 @@ docker run --rm \
 docker run --rm \
   -v "$PWD":/workdir \
   ghcr.io/zephyrproject-rtos/zephyr-build:latest \
-  /workdir/build-otp-generator/zephyr/zephyr.exe
+  /workdir/zephyr/build-otp-generator/zephyr/zephyr.exe
 ```
 
 You should see output like:
@@ -52,15 +55,24 @@ defining `OTP_BASE32_SECRET` at configure time. This makes it easy to match the
 verifier.
 
 ```bash
-SECRET_BASE32=JBSWY3DPEHPK3PXP
+SECRET_BASE32=ABSWY3DPEHPK3PXP
 
 docker run --rm \
   -e SECRET_BASE32="$SECRET_BASE32" \
   -v "$PWD":/work \
   -w /work \
   ghcr.io/zephyrproject-rtos/zephyr-build:latest \
-  bash -lc "set -e; west build --pristine auto -b native_sim/native/64 -d build-otp-generator zephyr/samples/basic/otp/generator -- -Dcpp.extra_defs=OTP_BASE32_SECRET=\"$SECRET_BASE32\"; west build -d build-otp-generator -t run"
+  bash -lc "set -e; west build --pristine auto -b native_sim/native/64 -d build-otp-generator zephyr/samples/basic/otp/generator -- -DAPP_OTP_BASE32_SECRET=\"$SECRET_BASE32\"; west build -d build-otp-generator -t run"
 ```
+
+SECRET_BASE32=ABSWY3DPEHPK3PXP
+
+docker run --rm \
+  -e SECRET_BASE32="$SECRET_BASE32" \
+  -v "$PWD":/workdir \
+  -w /workdir \
+  ghcr.io/zephyrproject-rtos/zephyr-build:latest \
+  sh -c "cd /workdir/zephyr && west build -p -b native_sim/native/64 -d build-otp-verifier /workdir/zephyr/samples/basic/otp/generator | cat"
 
 When `OTP_BASE32_SECRET` is set, the app decodes and uses it; otherwise it
 generates a new random secret and prints it.

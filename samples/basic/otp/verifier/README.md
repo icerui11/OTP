@@ -22,15 +22,14 @@ docker pull ghcr.io/zephyrproject-rtos/zephyr-build:latest
 Pick a Base32 string (no padding). Example: `JBSWY3DPEHPK3PXP`.
 
 ```bash
-SECRET_BASE32=JBSWY3DPEHPK3PXP
+SECRET_BASE32=AAAWY3DPEHPK3PXP
 
 docker run --rm \
   -e SECRET_BASE32="$SECRET_BASE32" \
   -v "$PWD":/workdir \
   -w /workdir \
   ghcr.io/zephyrproject-rtos/zephyr-build:latest \
-  sh -c "cd /workdir/zephyr && west build -p -b native_sim/native/64 -d build-otp-verifier /workdir/zephyr/samples/basic/otp/generator | cat"
-  build-otp-verifier -t run"
+  sh -c "cd /workdir/zephyr &&  west build --pristine auto -b native_sim/native/64 -d build-otp-verifier /workdir/zephyr/samples/basic/otp/verifier -- -DAPP_OTP_BASE32_SECRET=\"$SECRET_BASE32\" | cat"
 ```
 <!-- bash -lc "set -e; west build --pristine auto -b native_sim/native/64 -d build-otp-verifier zephyr/samples/basic/otp/verifier -- -Dcpp.extra_defs=OTP_BASE32_SECRET=\"$SECRET_BASE32\"; west build -d  -->
   

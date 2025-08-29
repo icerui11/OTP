@@ -65,6 +65,7 @@ static size_t base32_decode(const char *in, uint8_t *out, size_t out_max)
     size_t out_index = 0;
 
     for (size_t i = 0; in[i] != '\0'; i++) {
+		printk("%c",in[i]);
         char c = toupper((unsigned char)in[i]);
         if (c == '=') {
             break;
@@ -150,6 +151,8 @@ void main(void)
         const char *b32 = OTP_BASE32_SECRET;
         secret_len = base32_decode(b32, secret_buf, sizeof(secret_buf));
         if (secret_len == 0) {
+			printk("hello\n");
+			printk("%s",OTP_BASE32_SECRET);
             printk("Failed to decode OTP_BASE32_SECRET, falling back to random\n");
         } else {
             printk("Using provided Base32 secret\n");
