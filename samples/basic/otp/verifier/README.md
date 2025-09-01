@@ -19,10 +19,12 @@ docker pull ghcr.io/zephyrproject-rtos/zephyr-build:latest
 
 2) Build and run with your Base32 secret (west)
 
+Run from top zephyr directory (the one containing: bootloader         build-otp-verifier modules            tools              zephyr)
+
 Pick a Base32 string (no padding). Example: `JBSWY3DPEHPK3PXP`.
 
 ```bash
-SECRET_BASE32=AAAWY3DPEHPK3PXP
+SECRET_BASE32=JBSWY3DPEHPK3PXP
 
 docker run --rm \
   -e SECRET_BASE32="$SECRET_BASE32" \

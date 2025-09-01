@@ -20,6 +20,9 @@ docker pull ghcr.io/zephyrproject-rtos/zephyr-build:latest
 
 2) Build and run (west, native_sim 64‑bit)
 
+
+Run from top zephyr directory (the one containing: bootloader         build-otp-verifier modules            tools              zephyr)
+
 ```bash
 SECRET_BASE32=JBSWY3DPEHPK3PXP
 
